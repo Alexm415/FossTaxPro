@@ -1,16 +1,40 @@
-# React + Vite
+# Foss Professional Tax Services ("Foss Tax Pro")
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Marketing site for Foss Professional Tax Services, Roseville, CA. React + Vite + plain CSS. All content and facts live in `src/siteConfig.js`.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev        # local dev
+npm run build      # production build into dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Base path: the build defaults to `/FossTaxPro/` (GitHub Pages project site). For a custom domain at the root, build with `VITE_BASE=/ npm run build`.
 
-## React Compiler
+## Images rule
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- No images are generated, edited, cropped, recolored or resized. The logo is `public/logo.jpg`, the exact file Alexander supplied (1408x1408, SHA-256 `7d9a6b91bd4e5f8e01780e3c44600a100e96435de1da3b3313b398ef6bbcecbf`), shown at different sizes with HTML/CSS only on a pure black background.
+- The favicon, apple-touch-icon and og:image all point at that same file as is.
+- No stock photos. Photo slots are clearly labeled layout blocks (`PhotoSlot`).
 
-## Expanding the Oxlint configuration
+## Verified facts and sources
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+See the header of `src/siteConfig.js`. Sources: Karl's business card, and the current Wix site (home, `/blank-1` Services, `/blank-2` About, `/book-online` and the four booking/service pages).
+
+## Placeholders still to fill
+
+- Karl's bio, credentials (EA, CPA, PTIN...), years in business
+- Office hours
+- Client reviews (real quotes, with permission)
+- Prices (the current site only says "Depends on Services")
+- Final live URL: canonical link, og:url and an absolute og:image URL (TODO in `index.html`)
+- Confirm the office address: the card and Wix home page say 2436 Professional Dr., Ste 300; the Wix Contact and booking pages say 3001 Douglas Blvd, Ste 120. The site uses the card.
+
+## Photos needed
+
+| Where | Shape | Minimum size | Suggested subject |
+| --- | --- | --- | --- |
+| About (portrait slot) | Portrait 4:5 | 1200 x 1500 | Karl Foss, head and shoulders or waist-up, office setting, good light |
+| Contact / office slot | Wide 16:9 | 1920 x 1080 | Office exterior with the suite number visible, or a tidy interior meeting area |
+| Hero (optional, not used today; the logo fills the hero) | Wide 16:9 | 1920 x 1080 | Karl at his desk with a client |
+| Social share image (optional) | 1.91:1 | 1200 x 630 | Anything representative; currently uses the logo file as is |
