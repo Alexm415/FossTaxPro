@@ -181,6 +181,13 @@ p {
   color: var(--white);
   min-width: 0;
 }
+picture {
+  display: block;
+}
+.wordmark picture {
+  flex: none;
+  line-height: 0;
+}
 .wordmark-logo {
   width: 56px;
   height: 56px;
@@ -255,13 +262,52 @@ p {
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--black);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--black);
+  /* Supplied owl desk photo (compressed copies), cover-fit and positioned by CSS only.
+     Mobile: anchor to the right so the notebook owl and figurine stay in view. */
+  background-image: var(--hero-800-jpg);
+  background-image: image-set(var(--hero-800-webp) type('image/webp'), var(--hero-800-jpg) type('image/jpeg'));
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
   padding: 2.5rem 0 3rem;
 }
+/* Dark gradient overlay so the headline, text and buttons keep contrast. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.55) 30%,
+      rgba(0, 0, 0, 0.82) 55%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+}
+
+.hero .btn-outline {
+  background: rgba(0, 0, 0, 0.65);
+}
+.hero .btn-outline:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
 .hero-grid {
   display: grid;
   gap: 2rem;
   align-items: center;
+}
+.hero-copy {
+  max-width: 34rem;
+}
+/* Mobile: leave room at the top so the photo shows above the headline. */
+.hero {
+  padding-top: clamp(170px, 48vw, 240px);
 }
 .eyebrow {
   font-size: 0.82rem;
@@ -273,21 +319,8 @@ p {
 }
 .lead {
   font-size: 1.15rem;
-  color: var(--muted);
+  color: #e6e1d6;
   max-width: 36rem;
-}
-.hero-mark {
-  order: -1;
-  justify-self: center;
-  width: min(250px, 66vw);
-  border: 1px solid var(--gold-line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--black);
-}
-.hero-mark img {
-  width: 100%;
-  aspect-ratio: 1;
 }
 
 /* ---------- Highlights ---------- */
@@ -408,8 +441,59 @@ p {
   margin-top: 1.5rem;
 }
 
+/* ---------- Services head with filler photo ---------- */
+.services-head {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.services-head h2 {
+  margin-bottom: 0;
+}
+.services-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+}
+
+/* ---------- Appointments head with photo ---------- */
+.appt-head {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.appt-head h2 {
+  margin-bottom: 0.5rem;
+}
+.appt-head .section-intro {
+  margin-bottom: 0;
+}
+.appt-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+}
+
 /* ---------- About ---------- */
 .about-grid,
+.office-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+}
+
 .contact-grid {
   display: grid;
   gap: 2rem;
@@ -627,14 +711,27 @@ address {
   .hero {
     padding: 4.5rem 0 5rem;
   }
-  .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 3rem;
+  .hero {
+    padding-top: 5.5rem;
+    background-position: right center;
+    background-image: var(--hero-1600-jpg);
+    background-image: image-set(var(--hero-1600-webp) type('image/webp'), var(--hero-1600-jpg) type('image/jpeg'));
   }
-  .hero-mark {
-    order: 0;
-    width: min(420px, 100%);
-    justify-self: end;
+  .hero::before {
+    background:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.8) 38%,
+        rgba(0, 0, 0, 0.25) 62%,
+        rgba(0, 0, 0, 0.05) 100%
+      ),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.3));
+  }
+  .services-head,
+  .appt-head {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
   }
   .highlight-list {
     grid-template-columns: repeat(4, 1fr);

@@ -16,9 +16,9 @@
 //   BOOK  https://www.fossprotax.com/book-online and the four
 //         /booking-calendar/... and /service-page/... pages it links to
 //
-// Images: the logo is used exactly as supplied (public/logo.jpg, untouched).
-// No other images are used. Photo slots are layout placeholders: see the
-// `photos` list below and the README.
+// Images: compressed, downsized copies of Alexander's originals live in
+// public/img (see the README). The About portrait is still a layout
+// placeholder: see `photos` below and the README.
 // =============================================================================
 
 const BOOKING_BASE = 'https://www.fossprotax.com'
@@ -161,7 +161,6 @@ export const siteConfig = {
   // Photo slots (layout blocks only, no images are used).
   photos: {
     about: { label: 'Photo placeholder: Karl Foss portrait', ratio: '4 / 5' },
-    office: { label: 'Photo placeholder: office exterior or interior', ratio: '16 / 9' },
   },
 
   disclaimer:
@@ -174,7 +173,7 @@ export const siteConfig = {
     'Years in business: none verified, none shown',
     'Office hours',
     'Client reviews (real quotes with permission)',
-    'Photos (see the photos-needed list in the README)',
+    'Photos: Karl portrait for About (required), optional hero and share image (see the README)',
     'Final live URL for the canonical link and absolute og:image URL',
     'Prices (the current site only says “Depends on Services”)',
     'Confirm the office address (card says 2436 Professional Dr., Wix booking pages say 3001 Douglas Blvd)',

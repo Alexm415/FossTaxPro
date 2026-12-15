@@ -18,13 +18,23 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="wordmark" href="#top" onClick={close} aria-label={`${business.name}, home`}>
-          <img
-            src={`${import.meta.env.BASE_URL}logo.jpg`}
-            alt=""
-            width="1408"
-            height="1408"
-            className="wordmark-logo"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={`${import.meta.env.BASE_URL}img/logo-192.webp 192w, ${import.meta.env.BASE_URL}img/logo-512.webp 512w`}
+              sizes="68px"
+            />
+            <img
+              src={`${import.meta.env.BASE_URL}img/logo-192.jpg`}
+              srcSet={`${import.meta.env.BASE_URL}img/logo-192.jpg 192w, ${import.meta.env.BASE_URL}img/logo-512.jpg 512w`}
+              sizes="68px"
+              alt=""
+              width="192"
+              height="192"
+              className="wordmark-logo"
+              fetchPriority="high"
+            />
+          </picture>
           <span className="wordmark-text">
             <span className="wordmark-name">{business.name}</span>
             <span className="wordmark-sub">{business.tagline}</span>
