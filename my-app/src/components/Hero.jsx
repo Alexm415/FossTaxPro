@@ -4,7 +4,12 @@ import Icon from './Icons'
 export default function Hero() {
   const { hero, booking, contact, business } = siteConfig
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section
+      className="hero"
+      id="top"
+      aria-labelledby="hero-title"
+      style={{ '--hero-bg': `url(${import.meta.env.BASE_URL}filler-flatlay.jpg)` }}
+    >
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -23,7 +28,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* The logo file is shown exactly as supplied (black background). */}
+        {/* The logo file is shown exactly as supplied (black background), on a solid black panel. */}
         <div className="hero-mark">
           <img
             src={`${import.meta.env.BASE_URL}logo.jpg`}

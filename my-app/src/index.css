@@ -255,9 +255,37 @@ p {
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--black);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--black);
+  /* Supplied filler photo, used unchanged. Cover-fit and positioned by CSS only. */
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: 70% center;
+  background-repeat: no-repeat;
   padding: 2.5rem 0 3rem;
 }
+/* Dark gradient overlay so the headline, text and buttons keep contrast. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.74) 45%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+}
+.hero .btn-outline {
+  background: rgba(0, 0, 0, 0.65);
+}
+.hero .btn-outline:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
 .hero-grid {
   display: grid;
   gap: 2rem;
@@ -273,17 +301,18 @@ p {
 }
 .lead {
   font-size: 1.15rem;
-  color: var(--muted);
+  color: #e6e1d6;
   max-width: 36rem;
 }
 .hero-mark {
   order: -1;
   justify-self: center;
   width: min(250px, 66vw);
-  border: 1px solid var(--gold-line);
+  border: 1px solid rgba(225, 172, 78, 0.55);
   border-radius: 14px;
   overflow: hidden;
   background: var(--black);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
 }
 .hero-mark img {
   width: 100%;
@@ -406,6 +435,25 @@ p {
   color: var(--muted);
   font-size: 0.95rem;
   margin-top: 1.5rem;
+}
+
+/* ---------- Services head with filler photo ---------- */
+.services-head {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.services-head h2 {
+  margin-bottom: 0;
+}
+.services-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
 }
 
 /* ---------- About ---------- */
@@ -636,6 +684,24 @@ address {
   }
   .hero {
     padding: 4.5rem 0 5rem;
+  }
+  .hero {
+    background-position: center;
+  }
+  .hero::before {
+    background:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.94) 0%,
+        rgba(0, 0, 0, 0.82) 45%,
+        rgba(0, 0, 0, 0.45) 75%,
+        rgba(0, 0, 0, 0.35) 100%
+      ),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+  }
+  .services-head {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
   }
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
