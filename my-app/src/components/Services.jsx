@@ -1,5 +1,6 @@
 import { siteConfig } from '../siteConfig'
 import Icon from './Icons'
+import ResponsivePicture from './ResponsivePicture'
 
 export default function Services() {
   return (
@@ -10,15 +11,12 @@ export default function Services() {
             <p className="eyebrow">Services</p>
             <h2 id="services-title">Solutions for individuals and businesses</h2>
           </div>
-          {/* Decorative stock-style filler photo, used byte-for-byte; sized with CSS only. */}
-          <img
+          {/* Decorative stock-style filler photo, used compressed copies; sized with CSS only. */}
+          <ResponsivePicture
+            name="filler-hands-documents"
             className="services-photo"
-            src={`${import.meta.env.BASE_URL}filler-hands-documents.jpg`}
             alt="Reviewing tax documents with a calculator"
-            width="1792"
-            height="1008"
-            loading="lazy"
-            decoding="async"
+            sizes="(min-width: 900px) 540px, calc(100vw - 2.5rem)"
           />
         </div>
         <div className="card-grid cols-3">

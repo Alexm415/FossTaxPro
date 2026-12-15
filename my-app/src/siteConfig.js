@@ -16,9 +16,9 @@
 //   BOOK  https://www.fossprotax.com/book-online and the four
 //         /booking-calendar/... and /service-page/... pages it links to
 //
-// Images: the logo is used exactly as supplied (public/logo.jpg, untouched).
-// No other images are used. Photo slots are layout placeholders: see the
-// `photos` list below and the README.
+// Images: compressed, downsized copies of Alexander's originals live in
+// public/img (see the README). The About portrait is still a layout
+// placeholder: see `photos` below and the README.
 // =============================================================================
 
 const BOOKING_BASE = 'https://www.fossprotax.com'

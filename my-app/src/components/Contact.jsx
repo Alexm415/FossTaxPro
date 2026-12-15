@@ -1,5 +1,6 @@
 import { siteConfig, mailto, mapHref } from '../siteConfig'
 import Icon from './Icons'
+import ResponsivePicture from './ResponsivePicture'
 
 export default function Contact() {
   const { contact, booking, hours, business } = siteConfig
@@ -55,15 +56,12 @@ export default function Contact() {
           </div>
         </div>
         <div className="contact-photo">
-          {/* Supplied office exterior photo, used byte-for-byte; sized with CSS only. */}
-          <img
+          {/* Supplied office exterior photo, used compressed copies; sized with CSS only. */}
+          <ResponsivePicture
+            name="office-exterior"
             className="office-photo"
-            src={`${import.meta.env.BASE_URL}office-exterior.jpg`}
             alt="Foss Professional Tax Services office building in Roseville"
-            width="1792"
-            height="1008"
-            loading="lazy"
-            decoding="async"
+            sizes="(min-width: 900px) 528px, calc(100vw - 2.5rem)"
           />
         </div>
       </div>

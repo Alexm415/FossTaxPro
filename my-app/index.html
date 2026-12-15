@@ -2,12 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- The logo file is used as supplied, so the icons just point at it. -->
-    <link rel="icon" type="image/jpeg" href="%BASE_URL%logo.jpg" />
-    <link rel="apple-touch-icon" href="%BASE_URL%logo.jpg" />
-    <!-- Hero background image is above the fold: preload it. -->
-    <link rel="preload" as="image" href="%BASE_URL%filler-flatlay.jpg" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Icons are downsized copies of the supplied logo. -->
+    <link rel="icon" type="image/webp" href="%BASE_URL%img/logo-192.webp" />
+    <link rel="icon" type="image/jpeg" href="%BASE_URL%img/logo-192.jpg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%img/logo-180.png" />
+    <!-- Hero background image is above the fold: preload the size the layout uses. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%img/owl-desk-hero-800.webp"
+      media="(max-width: 899px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%img/owl-desk-hero-1600.webp"
+      media="(min-width: 900px)"
+      fetchpriority="high"
+    />
     <meta name="theme-color" content="#000000" />
     <title>Foss Professional Tax Services | Tax Preparation in Roseville, CA</title>
     <meta
@@ -20,7 +36,7 @@
       content="Your taxes done right! Individual and business income tax preparation in Roseville, CA."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="%BASE_URL%logo.jpg" />
+    <meta property="og:image" content="%BASE_URL%img/logo-512.jpg" />
     <!-- TODO: add canonical link, og:url and an absolute og:image URL once the live domain is known. -->
   </head>
   <body>
