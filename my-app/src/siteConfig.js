@@ -161,7 +161,6 @@ export const siteConfig = {
   // Photo slots (layout blocks only, no images are used).
   photos: {
     about: { label: 'Photo placeholder: Karl Foss portrait', ratio: '4 / 5' },
-    office: { label: 'Photo placeholder: office exterior or interior', ratio: '16 / 9' },
   },
 
   disclaimer:
@@ -174,7 +173,7 @@ export const siteConfig = {
     'Years in business: none verified, none shown',
     'Office hours',
     'Client reviews (real quotes with permission)',
-    'Photos (see the photos-needed list in the README)',
+    'Photos: Karl portrait for About (required), optional hero and share image (see the README)',
     'Final live URL for the canonical link and absolute og:image URL',
     'Prices (the current site only says “Depends on Services”)',
     'Confirm the office address (card says 2436 Professional Dr., Wix booking pages say 3001 Douglas Blvd)',

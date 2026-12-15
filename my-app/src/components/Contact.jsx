@@ -1,9 +1,8 @@
 import { siteConfig, mailto, mapHref } from '../siteConfig'
 import Icon from './Icons'
-import PhotoSlot from './PhotoSlot'
 
 export default function Contact() {
-  const { contact, booking, hours, photos, business } = siteConfig
+  const { contact, booking, hours, business } = siteConfig
   const a = contact.address
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
@@ -56,7 +55,16 @@ export default function Contact() {
           </div>
         </div>
         <div className="contact-photo">
-          <PhotoSlot {...photos.office} />
+          {/* Supplied office exterior photo, used byte-for-byte; sized with CSS only. */}
+          <img
+            className="office-photo"
+            src={`${import.meta.env.BASE_URL}office-exterior.jpg`}
+            alt="Foss Professional Tax Services office building in Roseville"
+            width="1792"
+            height="1008"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>

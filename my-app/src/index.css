@@ -410,6 +410,16 @@ p {
 
 /* ---------- About ---------- */
 .about-grid,
+.office-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+}
+
 .contact-grid {
   display: grid;
   gap: 2rem;

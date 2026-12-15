@@ -16,6 +16,7 @@ Base path: the build defaults to `/FossTaxPro/` (GitHub Pages project site). For
 - No images are generated, edited, cropped, recolored or resized. The logo is `public/logo.jpg`, the exact file Alexander supplied (1408x1408, SHA-256 `7d9a6b91bd4e5f8e01780e3c44600a100e96435de1da3b3313b398ef6bbcecbf`), shown at different sizes with HTML/CSS only on a pure black background.
 - The favicon, apple-touch-icon and og:image all point at that same file as is.
 - No stock photos. Photo slots are clearly labeled layout blocks (`PhotoSlot`).
+- The Contact section shows the supplied office exterior photo, `public/office-exterior.jpg` (1792x1008, unchanged, SHA-256 `871f5b7a5bd1b4efef98347f25a0f7cd4040a41cee9259223c7c069d0f6a6969`), sized and cropped in the layout with CSS only (`object-fit: cover`).
 
 ## Verified facts and sources
 
@@ -35,6 +36,5 @@ See the header of `src/siteConfig.js`. Sources: Karl's business card, and the cu
 | Where | Shape | Minimum size | Suggested subject |
 | --- | --- | --- | --- |
 | About (portrait slot) | Portrait 4:5 | 1200 x 1500 | Karl Foss, head and shoulders or waist-up, office setting, good light |
-| Contact / office slot | Wide 16:9 | 1920 x 1080 | Office exterior with the suite number visible, or a tidy interior meeting area |
 | Hero (optional, not used today; the logo fills the hero) | Wide 16:9 | 1920 x 1080 | Karl at his desk with a client |
 | Social share image (optional) | 1.91:1 | 1200 x 630 | Anything representative; currently uses the logo file as is |
